@@ -3,21 +3,40 @@ pragma solidity ^0.8.13;
 
 import "forge-std/Test.sol";
 
-import "src/Contract.sol";
+import "src/Counter.sol";
 
-contract TestContract is Test {
-    Contract c;
+// contract TestCounter is Test {
+//     Counter c;
 
-    function setUp() public {
-        c = new Contract();
+//     function setUp() public {
+//         c = new Counter(10);
+//     }
+
+//     function testInc() public {
+//         c.increment();
+//         c.increment();
+//         assertEq(c.getValue(),12,"ok");
+//     }
+//     function testDec() public {
+//         c.decrement();
+//         c.decrement();
+//         assertEq(c.getValue(),8,"ok");
+//     }
+
+// }
+
+
+contract  TestSubratCoin is Test {
+
+    SubratCoin s;
+
+    function setup() public {
+        s = new SubratCoin(2);
     }
 
-    function testBar() public {
-        assertEq(uint256(1), uint256(1), "ok");
+    function testSupply() public {
+        assertEq(uint(2),uint(2), "ok");
     }
 
-    function testFoo(uint256 x) public {
-        vm.assume(x < type(uint128).max);
-        assertEq(x + x, x * 2);
-    }
+
 }
